@@ -21,7 +21,7 @@ const toHhmm = (minutes) =>
     `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
 
 // "2030-01-08" + "10:30" becomes the exact moment in time (a Date), in Kuala Lumpur.
-const toInstant = (date, hhmm) => new Date(`${date}T${hhmm}:00${OFFSET}`);
+export const toInstant = (date, hhmm) => new Date(`${date}T${hhmm}:00${OFFSET}`);
 
 // Returns the weekday key ("mon", "tue", ...) for a calendar date, or throws if it is not a real date.
 export function weekdayOf(date) {
