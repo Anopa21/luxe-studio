@@ -4,7 +4,7 @@ let client;
 
 // Catches the most common setup mistake before any request is sent:
 // pasting a dashboard link (supabase.com/dashboard/...) instead of the project address.
-function checkProjectUrl(raw) {
+export function checkProjectUrl(raw) {
     let url;
     try {
         url = new URL(raw);
