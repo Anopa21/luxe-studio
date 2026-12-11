@@ -1,0 +1,9 @@
+{
+    "serviceId": "haircut",
+    "date": "2026-12-15",
+    "start": "2026-12-15T02:00:00.000Z",
+    "name": "Test Person",
+    "email": "test@example.com",
+    "phone": "0123456789",
+    "notes": "Demo test, safe to delete"
+}

@@ -10,10 +10,8 @@ export default {
         }
 
         try {
-            // A cheap read that proves the database is reachable and the key works.
-            const { error } = await getSupabase()
-                .from("appointments")
-                .select("id", { count: "exact", head: true });
+            // A real read of one row (not a header-only request), so a wrong address cannot pass by accident.
+            const { error } = await getSupabase().from("appointments").select("id").limit(1);
             if (error) throw error;
 
             return json({
@@ -23,7 +21,7 @@ export default {
             });
         } catch (err) {
             // Details go to the server log only, never to the visitor.
-            console.error("health check failed:", err.message);
+            console.error("health check failed:", String(err.message).slice(0, 300));
             return json({ ok: false, database: "unavailable" }, 500);
         }
     },
