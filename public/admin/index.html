@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin | LUXE STUDIO</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+
+<body>
+    <header class="top">
+        <a class="logo" href="/">LUXE<span> STUDIO</span></a>
+        <span class="tag">Admin</span>
+    </header>
+
+    <main>
+        <p id="boot" role="status">Loading…</p>
+
+        <section id="signin" hidden>
+            <h1>Sign in</h1>
+            <p class="muted">For salon staff only.</p>
+            <form id="signin-form" method="post" novalidate>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="username" required />
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required />
+                <p id="signin-message" class="message" role="alert"></p>
+                <button id="signin-button" class="btn" type="submit">Sign in</button>
+            </form>
+        </section>
+
+        <section id="dashboard" hidden>
+            <div class="bar">
+                <h1>Bookings</h1>
+                <div class="bar-actions">
+                    <button id="refresh" class="btn ghost" type="button">Refresh</button>
+                    <button id="signout" class="btn ghost" type="button">Sign out</button>
+                </div>
+            </div>
+            <div id="tabs" class="tabs" role="group" aria-label="Which bookings to show"></div>
+            <p id="summary" class="muted" role="status"></p>
+            <p id="banner" class="message" role="alert"></p>
+            <div id="list"></div>
+        </section>
+    </main>
+
+    <script type="module" src="/admin/admin.js"></script>
+</body>
+
+</html>
