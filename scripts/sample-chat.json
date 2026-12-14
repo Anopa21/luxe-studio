@@ -1,0 +1,8 @@
+{
+    "messages": [
+        {
+            "role": "user",
+            "text": "How much is a haircut?"
+        }
+    ]
+}
